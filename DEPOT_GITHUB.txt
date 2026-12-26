@@ -1,0 +1,5 @@
+Lien GitHub public du mini-projet :
+
+[COLLER ICI LE LIEN DU DEPOT PUBLIC]
+
+Exemple : https://github.com/votre-compte/refuge-animal-microservices

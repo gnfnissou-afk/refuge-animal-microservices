@@ -1,0 +1,23 @@
+# Configuration commune distribuée par le Config Server à tous les clients.
+# Modifier ce fichier puis redémarrer un service suffit : le code n'est pas recompilé.
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    # localhost évite qu'Eureka publie une adresse de carte virtuelle (VirtualBox, Hyper-V)
+    # inaccessible depuis les autres micro-services pendant la démonstration.
+    hostname: localhost
+    prefer-ip-address: false
+
+app:
+  jwt:
+    # Clé HMAC partagée. En production elle serait un secret, jamais un fichier versionné.
+    secret: "RefugeAnimalJwtSecretKey-2026-MiniProjet!"
+    expiration-ms: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

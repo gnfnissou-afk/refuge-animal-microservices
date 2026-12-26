@@ -1,0 +1,47 @@
+# Infrastructure locale du mini-projet :
+# - PostgreSQL : une base par micro-service métier
+# - RabbitMQ : communication asynchrone
+# - Mailpit : serveur SMTP de démonstration (les e-mails ne partent pas vers Internet)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: refuge-postgres
+    environment:
+      POSTGRES_USER: refuge
+      POSTGRES_PASSWORD: refuge
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - refuge-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refuge -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: refuge-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: refuge
+      RABBITMQ_DEFAULT_PASS: refuge
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: refuge-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  refuge-pg-data:

@@ -1,0 +1,25 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # CONFIG_REPO est positionné par scripts/start-all.ps1.
+          # Les deux autres chemins couvrent un lancement depuis la racine ou depuis le module.
+          search-locations:
+            - file:${CONFIG_REPO:./config-repo}
+            - file:./config-repo
+            - file:../config-repo
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true

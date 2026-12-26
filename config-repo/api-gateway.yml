@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      # Ancien préfixe encore lu par certaines versions.
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+              # On n'expose pas l'annuaire ni le serveur de config comme API métier.
+              include-expression: "serviceId != 'CONFIG-SERVER' && serviceId != 'API-GATEWAY' && serviceId != 'DISCOVERY-SERVER' && serviceId != 'config-server' && serviceId != 'api-gateway' && serviceId != 'discovery-server'"
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+
+management:
+  endpoint:
+    gateway:
+      access: read-only
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

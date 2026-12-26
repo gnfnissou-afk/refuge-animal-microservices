@@ -1,0 +1,15 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-server
+
+# Ce serveur est l'annuaire : il ne s'enregistre pas lui-même et ne va pas chercher de pairs.
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # En local, on désactive le mode self-preservation pour voir tout de suite un service arrêté.
+    enable-self-preservation: false
